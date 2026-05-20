@@ -1,0 +1,14 @@
+{
+  "query": "test login functionality",
+  "platform": "both",
+  "timestamp": "2025-10-07T15:27:27.795313",
+  "requirements": {
+    "error": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Invalid JSON payload received. Unknown name \"systemInstruction\": Cannot find field.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.BadRequest', 'fieldViolations': [{'description': 'Invalid JSON payload received. Unknown name \"systemInstruction\": Cannot find field.'}]}]}}"
+  },
+  "test_plan": null,
+  "test_strategy": null,
+  "test_scenarios": null,
+  "test_cases": null,
+  "prioritization": null,
+  "review": null
+}

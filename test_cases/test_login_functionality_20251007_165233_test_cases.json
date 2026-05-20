@@ -1,0 +1,699 @@
+{
+  "test_cases": [
+    {
+      "test_case_id": "REG001-TC001",
+      "test_case_name": "Successful Registration - Web",
+      "description": "Verify successful user registration on the web platform with valid credentials.",
+      "priority": "High",
+      "test_type": "Functional",
+      "test_level": "System",
+      "preconditions": "Web browser is open and navigated to the registration page. Database is running.",
+      "test_data": {
+        "username": "testuser123",
+        "email": "testuser123@example.com",
+        "password": "Password123!"
+      },
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Enter username in the username field.",
+          "test_data": "testuser123",
+          "expected_result": "Username is entered in the username field."
+        },
+        {
+          "step_number": 2,
+          "action": "Enter email in the email field.",
+          "test_data": "testuser123@example.com",
+          "expected_result": "Email is entered in the email field."
+        },
+        {
+          "step_number": 3,
+          "action": "Enter password in the password field.",
+          "test_data": "Password123!",
+          "expected_result": "Password is entered in the password field."
+        },
+        {
+          "step_number": 4,
+          "action": "Click the 'Register' button.",
+          "test_data": null,
+          "expected_result": "User account is created successfully. User is redirected to the login page or a success message is displayed."
+        }
+      ],
+      "element_identifiers": {
+        "username_field": {
+          "android": "com.example.app:id/username_field",
+          "ios": "usernameTextField",
+          "accessibility_id": "username_field"
+        },
+        "email_field": {
+          "android": "com.example.app:id/email_field",
+          "ios": "emailTextField",
+          "accessibility_id": "email_field"
+        },
+        "password_field": {
+          "android": "com.example.app:id/password_field",
+          "ios": "passwordTextField",
+          "accessibility_id": "password_field"
+        },
+        "register_button": {
+          "android": "com.example.app:id/register_button",
+          "ios": "registerButton",
+          "accessibility_id": "register_button"
+        }
+      },
+      "automation_feasibility": "High",
+      "business_impact": "High",
+      "technical_complexity": "Low",
+      "defect_detection_likelihood": "High",
+      "execution_frequency": "Daily"
+    },
+    {
+      "test_case_id": "REG001-TC002",
+      "test_case_name": "Successful Registration - Mobile (Android)",
+      "description": "Verify successful user registration on Android with valid credentials.",
+      "priority": "High",
+      "test_type": "Functional",
+      "test_level": "System",
+      "preconditions": "Android app is installed and open on the registration screen. Database is running.",
+      "test_data": {
+        "username": "androiduser",
+        "email": "androiduser@example.com",
+        "password": "SecurePassword1!"
+      },
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Enter username in the username field.",
+          "test_data": "androiduser",
+          "expected_result": "Username is entered in the username field."
+        },
+        {
+          "step_number": 2,
+          "action": "Enter email in the email field.",
+          "test_data": "androiduser@example.com",
+          "expected_result": "Email is entered in the email field."
+        },
+        {
+          "step_number": 3,
+          "action": "Enter password in the password field.",
+          "test_data": "SecurePassword1!",
+          "expected_result": "Password is entered in the password field."
+        },
+        {
+          "step_number": 4,
+          "action": "Tap the 'Register' button.",
+          "test_data": null,
+          "expected_result": "User account is created successfully. User is redirected to the login page or a success message is displayed."
+        }
+      ],
+      "element_identifiers": {
+        "username_field": {
+          "android": "com.example.app:id/username_field",
+          "ios": "usernameTextField",
+          "accessibility_id": "username_field"
+        },
+        "email_field": {
+          "android": "com.example.app:id/email_field",
+          "ios": "emailTextField",
+          "accessibility_id": "email_field"
+        },
+        "password_field": {
+          "android": "com.example.app:id/password_field",
+          "ios": "passwordTextField",
+          "accessibility_id": "password_field"
+        },
+        "register_button": {
+          "android": "com.example.app:id/register_button",
+          "ios": "registerButton",
+          "accessibility_id": "register_button"
+        }
+      },
+      "automation_feasibility": "High",
+      "business_impact": "High",
+      "technical_complexity": "Low",
+      "defect_detection_likelihood": "High",
+      "execution_frequency": "Daily"
+    },
+    {
+      "test_case_id": "REG002-TC001",
+      "test_case_name": "Invalid Email Format - Web",
+      "description": "Verify that the system rejects registration with an invalid email format on the web platform.",
+      "priority": "High",
+      "test_type": "Functional",
+      "test_level": "System",
+      "preconditions": "Web browser is open and navigated to the registration page.",
+      "test_data": {
+        "username": "invaliduser",
+        "email": "invalidemail",
+        "password": "Password123!"
+      },
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Enter username in the username field.",
+          "test_data": "invaliduser",
+          "expected_result": "Username is entered in the username field."
+        },
+        {
+          "step_number": 2,
+          "action": "Enter invalid email in the email field.",
+          "test_data": "invalidemail",
+          "expected_result": "Email is entered in the email field."
+        },
+        {
+          "step_number": 3,
+          "action": "Enter password in the password field.",
+          "test_data": "Password123!",
+          "expected_result": "Password is entered in the password field."
+        },
+        {
+          "step_number": 4,
+          "action": "Click the 'Register' button.",
+          "test_data": null,
+          "expected_result": "An error message is displayed indicating the email format is invalid. User account is not created."
+        }
+      ],
+      "element_identifiers": {
+        "username_field": {
+          "android": "com.example.app:id/username_field",
+          "ios": "usernameTextField",
+          "accessibility_id": "username_field"
+        },
+        "email_field": {
+          "android": "com.example.app:id/email_field",
+          "ios": "emailTextField",
+          "accessibility_id": "email_field"
+        },
+        "password_field": {
+          "android": "com.example.app:id/password_field",
+          "ios": "passwordTextField",
+          "accessibility_id": "password_field"
+        },
+        "register_button": {
+          "android": "com.example.app:id/register_button",
+          "ios": "registerButton",
+          "accessibility_id": "register_button"
+        },
+        "error_message": {
+          "android": "com.example.app:id/email_error",
+          "ios": "emailErrorLabel",
+          "accessibility_id": "email_error"
+        }
+      },
+      "automation_feasibility": "High",
+      "business_impact": "High",
+      "technical_complexity": "Low",
+      "defect_detection_likelihood": "High",
+      "execution_frequency": "Daily"
+    },
+    {
+      "test_case_id": "REG002-TC002",
+      "test_case_name": "Invalid Email Format - Mobile (iOS)",
+      "description": "Verify that the system rejects registration with an invalid email format on iOS.",
+      "priority": "High",
+      "test_type": "Functional",
+      "test_level": "System",
+      "preconditions": "iOS app is installed and open on the registration screen.",
+      "test_data": {
+        "username": "iosuser",
+        "email": "iosuser@",
+        "password": "SecurePassword1!"
+      },
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Enter username in the username field.",
+          "test_data": "iosuser",
+          "expected_result": "Username is entered in the username field."
+        },
+        {
+          "step_number": 2,
+          "action": "Enter invalid email in the email field.",
+          "test_data": "iosuser@",
+          "expected_result": "Email is entered in the email field."
+        },
+        {
+          "step_number": 3,
+          "action": "Enter password in the password field.",
+          "test_data": "SecurePassword1!",
+          "expected_result": "Password is entered in the password field."
+        },
+        {
+          "step_number": 4,
+          "action": "Tap the 'Register' button.",
+          "test_data": null,
+          "expected_result": "An error message is displayed indicating the email format is invalid. User account is not created."
+        }
+      ],
+      "element_identifiers": {
+        "username_field": {
+          "android": "com.example.app:id/username_field",
+          "ios": "usernameTextField",
+          "accessibility_id": "username_field"
+        },
+        "email_field": {
+          "android": "com.example.app:id/email_field",
+          "ios": "emailTextField",
+          "accessibility_id": "email_field"
+        },
+        "password_field": {
+          "android": "com.example.app:id/password_field",
+          "ios": "passwordTextField",
+          "accessibility_id": "password_field"
+        },
+        "register_button": {
+          "android": "com.example.app:id/register_button",
+          "ios": "registerButton",
+          "accessibility_id": "register_button"
+        },
+        "error_message": {
+          "android": "com.example.app:id/email_error",
+          "ios": "emailErrorLabel",
+          "accessibility_id": "email_error"
+        }
+      },
+      "automation_feasibility": "High",
+      "business_impact": "High",
+      "technical_complexity": "Low",
+      "defect_detection_likelihood": "High",
+      "execution_frequency": "Daily"
+    },
+    {
+      "test_case_id": "REG001-TC003",
+      "test_case_name": "Successful Registration - Web - Different Browsers",
+      "description": "Verify successful user registration on the web platform with valid credentials across different browsers (Chrome, Firefox, Safari).",
+      "priority": "High",
+      "test_type": "Compatibility",
+      "test_level": "System",
+      "preconditions": "Web browser (Chrome, Firefox, Safari) is open and navigated to the registration page. Database is running.",
+      "test_data": {
+        "username": "testuser124",
+        "email": "testuser124@example.com",
+        "password": "Password123!"
+      },
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Enter username in the username field.",
+          "test_data": "testuser124",
+          "expected_result": "Username is entered in the username field."
+        },
+        {
+          "step_number": 2,
+          "action": "Enter email in the email field.",
+          "test_data": "testuser124@example.com",
+          "expected_result": "Email is entered in the email field."
+        },
+        {
+          "step_number": 3,
+          "action": "Enter password in the password field.",
+          "test_data": "Password123!",
+          "expected_result": "Password is entered in the password field."
+        },
+        {
+          "step_number": 4,
+          "action": "Click the 'Register' button.",
+          "test_data": null,
+          "expected_result": "User account is created successfully. User is redirected to the login page or a success message is displayed."
+        }
+      ],
+      "element_identifiers": {
+        "username_field": {
+          "android": "com.example.app:id/username_field",
+          "ios": "usernameTextField",
+          "accessibility_id": "username_field"
+        },
+        "email_field": {
+          "android": "com.example.app:id/email_field",
+          "ios": "emailTextField",
+          "accessibility_id": "email_field"
+        },
+        "password_field": {
+          "android": "com.example.app:id/password_field",
+          "ios": "passwordTextField",
+          "accessibility_id": "password_field"
+        },
+        "register_button": {
+          "android": "com.example.app:id/register_button",
+          "ios": "registerButton",
+          "accessibility_id": "register_button"
+        }
+      },
+      "automation_feasibility": "High",
+      "business_impact": "High",
+      "technical_complexity": "Low",
+      "defect_detection_likelihood": "High",
+      "execution_frequency": "Weekly"
+    },
+    {
+      "test_case_id": "REG001-TC004",
+      "test_case_name": "Successful Registration - Mobile (iOS) - Different Devices",
+      "description": "Verify successful user registration on iOS with valid credentials across different devices (iPhone, iPad).",
+      "priority": "High",
+      "test_type": "Compatibility",
+      "test_level": "System",
+      "preconditions": "iOS app is installed and open on the registration screen on different devices (iPhone, iPad). Database is running.",
+      "test_data": {
+        "username": "iosuser2",
+        "email": "iosuser2@example.com",
+        "password": "SecurePassword2!"
+      },
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Enter username in the username field.",
+          "test_data": "iosuser2",
+          "expected_result": "Username is entered in the username field."
+        },
+        {
+          "step_number": 2,
+          "action": "Enter email in the email field.",
+          "test_data": "iosuser2@example.com",
+          "expected_result": "Email is entered in the email field."
+        },
+        {
+          "step_number": 3,
+          "action": "Enter password in the password field.",
+          "test_data": "SecurePassword2!",
+          "expected_result": "Password is entered in the password field."
+        },
+        {
+          "step_number": 4,
+          "action": "Tap the 'Register' button.",
+          "test_data": null,
+          "expected_result": "User account is created successfully. User is redirected to the login page or a success message is displayed."
+        }
+      ],
+      "element_identifiers": {
+        "username_field": {
+          "android": "com.example.app:id/username_field",
+          "ios": "usernameTextField",
+          "accessibility_id": "username_field"
+        },
+        "email_field": {
+          "android": "com.example.app:id/email_field",
+          "ios": "emailTextField",
+          "accessibility_id": "email_field"
+        },
+        "password_field": {
+          "android": "com.example.app:id/password_field",
+          "ios": "passwordTextField",
+          "accessibility_id": "password_field"
+        },
+        "register_button": {
+          "android": "com.example.app:id/register_button",
+          "ios": "registerButton",
+          "accessibility_id": "register_button"
+        }
+      },
+      "automation_feasibility": "High",
+      "business_impact": "High",
+      "technical_complexity": "Low",
+      "defect_detection_likelihood": "High",
+      "execution_frequency": "Weekly"
+    },
+    {
+      "test_case_id": "REG002-TC003",
+      "test_case_name": "Invalid Email Format - Web - Boundary Cases",
+      "description": "Verify that the system rejects registration with invalid email formats, including boundary cases (e.g., missing top-level domain, special characters).",
+      "priority": "High",
+      "test_type": "Functional",
+      "test_level": "System",
+      "preconditions": "Web browser is open and navigated to the registration page.",
+      "test_data": {
+        "username": "boundaryuser",
+        "email": "boundaryuser@",
+        "password": "Password123!"
+      },
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Enter username in the username field.",
+          "test_data": "boundaryuser",
+          "expected_result": "Username is entered in the username field."
+        },
+        {
+          "step_number": 2,
+          "action": "Enter invalid email in the email field.",
+          "test_data": "boundaryuser@",
+          "expected_result": "Email is entered in the email field."
+        },
+        {
+          "step_number": 3,
+          "action": "Enter password in the password field.",
+          "test_data": "Password123!",
+          "expected_result": "Password is entered in the password field."
+        },
+        {
+          "step_number": 4,
+          "action": "Click the 'Register' button.",
+          "test_data": null,
+          "expected_result": "An error message is displayed indicating the email format is invalid. User account is not created."
+        }
+      ],
+      "element_identifiers": {
+        "username_field": {
+          "android": "com.example.app:id/username_field",
+          "ios": "usernameTextField",
+          "accessibility_id": "username_field"
+        },
+        "email_field": {
+          "android": "com.example.app:id/email_field",
+          "ios": "emailTextField",
+          "accessibility_id": "email_field"
+        },
+        "password_field": {
+          "android": "com.example.app:id/password_field",
+          "ios": "passwordTextField",
+          "accessibility_id": "password_field"
+        },
+        "register_button": {
+          "android": "com.example.app:id/register_button",
+          "ios": "registerButton",
+          "accessibility_id": "register_button"
+        },
+        "error_message": {
+          "android": "com.example.app:id/email_error",
+          "ios": "emailErrorLabel",
+          "accessibility_id": "email_error"
+        }
+      },
+      "automation_feasibility": "High",
+      "business_impact": "High",
+      "technical_complexity": "Low",
+      "defect_detection_likelihood": "High",
+      "execution_frequency": "Weekly"
+    },
+    {
+      "test_case_id": "REG002-TC004",
+      "test_case_name": "Invalid Email Format - Mobile (Android) - Long Email",
+      "description": "Verify that the system rejects registration with an excessively long email address on Android.",
+      "priority": "Medium",
+      "test_type": "Functional",
+      "test_level": "System",
+      "preconditions": "Android app is installed and open on the registration screen.",
+      "test_data": {
+        "username": "longemailuser",
+        "email": "verylongemailaddresswithmanycharactersandnumbersandalsosymbols@example.com",
+        "password": "SecurePassword1!"
+      },
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Enter username in the username field.",
+          "test_data": "longemailuser",
+          "expected_result": "Username is entered in the username field."
+        },
+        {
+          "step_number": 2,
+          "action": "Enter invalid email in the email field.",
+          "test_data": "verylongemailaddresswithmanycharactersandnumbersandalsosymbols@example.com",
+          "expected_result": "Email is entered in the email field."
+        },
+        {
+          "step_number": 3,
+          "action": "Enter password in the password field.",
+          "test_data": "SecurePassword1!",
+          "expected_result": "Password is entered in the password field."
+        },
+        {
+          "step_number": 4,
+          "action": "Tap the 'Register' button.",
+          "test_data": null,
+          "expected_result": "An error message is displayed indicating the email format is invalid or too long. User account is not created."
+        }
+      ],
+      "element_identifiers": {
+        "username_field": {
+          "android": "com.example.app:id/username_field",
+          "ios": "usernameTextField",
+          "accessibility_id": "username_field"
+        },
+        "email_field": {
+          "android": "com.example.app:id/email_field",
+          "ios": "emailTextField",
+          "accessibility_id": "email_field"
+        },
+        "password_field": {
+          "android": "com.example.app:id/password_field",
+          "ios": "passwordTextField",
+          "accessibility_id": "password_field"
+        },
+        "register_button": {
+          "android": "com.example.app:id/register_button",
+          "ios": "registerButton",
+          "accessibility_id": "register_button"
+        },
+        "error_message": {
+          "android": "com.example.app:id/email_error",
+          "ios": "emailErrorLabel",
+          "accessibility_id": "email_error"
+        }
+      },
+      "automation_feasibility": "High",
+      "business_impact": "Medium",
+      "technical_complexity": "Low",
+      "defect_detection_likelihood": "Medium",
+      "execution_frequency": "Weekly"
+    },
+    {
+      "test_case_id": "REG001-TC005",
+      "test_case_name": "Successful Registration - Web - Special Characters in Username",
+      "description": "Verify successful user registration on the web platform with valid credentials including special characters in the username.",
+      "priority": "Medium",
+      "test_type": "Functional",
+      "test_level": "System",
+      "preconditions": "Web browser is open and navigated to the registration page. Database is running.",
+      "test_data": {
+        "username": "testuser_123",
+        "email": "testuser_123@example.com",
+        "password": "Password123!"
+      },
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Enter username in the username field.",
+          "test_data": "testuser_123",
+          "expected_result": "Username is entered in the username field."
+        },
+        {
+          "step_number": 2,
+          "action": "Enter email in the email field.",
+          "test_data": "testuser_123@example.com",
+          "expected_result": "Email is entered in the email field."
+        },
+        {
+          "step_number": 3,
+          "action": "Enter password in the password field.",
+          "test_data": "Password123!",
+          "expected_result": "Password is entered in the password field."
+        },
+        {
+          "step_number": 4,
+          "action": "Click the 'Register' button.",
+          "test_data": null,
+          "expected_result": "User account is created successfully. User is redirected to the login page or a success message is displayed."
+        }
+      ],
+      "element_identifiers": {
+        "username_field": {
+          "android": "com.example.app:id/username_field",
+          "ios": "usernameTextField",
+          "accessibility_id": "username_field"
+        },
+        "email_field": {
+          "android": "com.example.app:id/email_field",
+          "ios": "emailTextField",
+          "accessibility_id": "email_field"
+        },
+        "password_field": {
+          "android": "com.example.app:id/password_field",
+          "ios": "passwordTextField",
+          "accessibility_id": "password_field"
+        },
+        "register_button": {
+          "android": "com.example.app:id/register_button",
+          "ios": "registerButton",
+          "accessibility_id": "register_button"
+        }
+      },
+      "automation_feasibility": "High",
+      "business_impact": "Medium",
+      "technical_complexity": "Low",
+      "defect_detection_likelihood": "Medium",
+      "execution_frequency": "Weekly"
+    },
+    {
+      "test_case_id": "REG002-TC005",
+      "test_case_name": "Invalid Email Format - Mobile (iOS) - Missing Domain",
+      "description": "Verify that the system rejects registration with an email address missing the domain part on iOS.",
+      "priority": "High",
+      "test_type": "Functional",
+      "test_level": "System",
+      "preconditions": "iOS app is installed and open on the registration screen.",
+      "test_data": {
+        "username": "missingdomainuser",
+        "email": "missingdomainuser@",
+        "password": "SecurePassword1!"
+      },
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Enter username in the username field.",
+          "test_data": "missingdomainuser",
+          "expected_result": "Username is entered in the username field."
+        },
+        {
+          "step_number": 2,
+          "action": "Enter invalid email in the email field.",
+          "test_data": "missingdomainuser@",
+          "expected_result": "Email is entered in the email field."
+        },
+        {
+          "step_number": 3,
+          "action": "Enter password in the password field.",
+          "test_data": "SecurePassword1!",
+          "expected_result": "Password is entered in the password field."
+        },
+        {
+          "step_number": 4,
+          "action": "Tap the 'Register' button.",
+          "test_data": null,
+          "expected_result": "An error message is displayed indicating the email format is invalid. User account is not created."
+        }
+      ],
+      "element_identifiers": {
+        "username_field": {
+          "android": "com.example.app:id/username_field",
+          "ios": "usernameTextField",
+          "accessibility_id": "username_field"
+        },
+        "email_field": {
+          "android": "com.example.app:id/email_field",
+          "ios": "emailTextField",
+          "accessibility_id": "email_field"
+        },
+        "password_field": {
+          "android": "com.example.app:id/password_field",
+          "ios": "passwordTextField",
+          "accessibility_id": "password_field"
+        },
+        "register_button": {
+          "android": "com.example.app:id/register_button",
+          "ios": "registerButton",
+          "accessibility_id": "register_button"
+        },
+        "error_message": {
+          "android": "com.example.app:id/email_error",
+          "ios": "emailErrorLabel",
+          "accessibility_id": "email_error"
+        }
+      },
+      "automation_feasibility": "High",
+      "business_impact": "High",
+      "technical_complexity": "Low",
+      "defect_detection_likelihood": "High",
+      "execution_frequency": "Daily"
+    }
+  ]
+}

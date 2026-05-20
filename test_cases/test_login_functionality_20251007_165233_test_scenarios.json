@@ -1,0 +1,193 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_id": "REG001",
+      "scenario_name": "Successful User Registration",
+      "scenario_description": "Verify that a new user can successfully register with valid credentials.",
+      "test_objective": "Ensure successful user registration with valid data.",
+      "priority": "High",
+      "test_type": "Functional",
+      "preconditions": "Website is accessible. Database is running.",
+      "test_flow": [
+        "Navigate to the registration page.",
+        "Enter valid username, email, and password.",
+        "Click the 'Register' button."
+      ],
+      "expected_results": [
+        "User account is created successfully.",
+        "User is redirected to the login page or a success message is displayed.",
+        "User data is stored correctly in the database."
+      ],
+      "platforms": [
+        "Web (Chrome, Firefox, Safari)",
+        "Mobile (Android, iOS)"
+      ]
+    },
+    {
+      "scenario_id": "REG002",
+      "scenario_name": "Invalid Email Format",
+      "scenario_description": "Verify that the system rejects registration with an invalid email format.",
+      "test_objective": "Ensure that the system validates email format correctly.",
+      "priority": "High",
+      "test_type": "Negative",
+      "preconditions": "Website is accessible.",
+      "test_flow": [
+        "Navigate to the registration page.",
+        "Enter an invalid email address (e.g., missing @ symbol, missing domain).",
+        "Enter valid username and password.",
+        "Click the 'Register' button."
+      ],
+      "expected_results": [
+        "An error message is displayed indicating the email format is invalid.",
+        "Registration is not allowed.",
+        "User data is not stored in the database."
+      ],
+      "platforms": [
+        "Web (Chrome, Firefox, Safari)",
+        "Mobile (Android, iOS)"
+      ]
+    },
+    {
+      "scenario_id": "REG003",
+      "scenario_name": "Password Strength Validation",
+      "scenario_description": "Verify that the system enforces password strength requirements (e.g., minimum length, special characters).",
+      "test_objective": "Ensure password strength validation is implemented correctly.",
+      "priority": "High",
+      "test_type": "Security",
+      "preconditions": "Website is accessible. Password strength policy is defined.",
+      "test_flow": [
+        "Navigate to the registration page.",
+        "Enter a password that does not meet the strength requirements (e.g., too short, no special characters).",
+        "Enter valid username and email.",
+        "Click the 'Register' button."
+      ],
+      "expected_results": [
+        "An error message is displayed indicating the password does not meet the strength requirements.",
+        "Registration is not allowed.",
+        "User data is not stored in the database."
+      ],
+      "platforms": [
+        "Web (Chrome, Firefox, Safari)",
+        "Mobile (Android, iOS)"
+      ]
+    },
+    {
+      "scenario_id": "REG004",
+      "scenario_name": "Username Already Exists",
+      "scenario_description": "Verify that the system prevents registration with a username that already exists.",
+      "test_objective": "Ensure username uniqueness is enforced.",
+      "priority": "High",
+      "test_type": "Negative",
+      "preconditions": "Website is accessible. A user with the specified username already exists in the database.",
+      "test_flow": [
+        "Navigate to the registration page.",
+        "Enter a username that already exists.",
+        "Enter valid email and password.",
+        "Click the 'Register' button."
+      ],
+      "expected_results": [
+        "An error message is displayed indicating the username is already taken.",
+        "Registration is not allowed.",
+        "User data is not stored in the database."
+      ],
+      "platforms": [
+        "Web (Chrome, Firefox, Safari)",
+        "Mobile (Android, iOS)"
+      ]
+    },
+    {
+      "scenario_id": "REG005",
+      "scenario_name": "Cross-Site Scripting (XSS) Prevention in Username Field",
+      "scenario_description": "Verify that the system prevents XSS attacks by sanitizing the username input field.",
+      "test_objective": "Ensure XSS prevention in the username field.",
+      "priority": "Critical",
+      "test_type": "Security",
+      "preconditions": "Website is accessible.",
+      "test_flow": [
+        "Navigate to the registration page.",
+        "Enter a malicious script in the username field (e.g., <script>alert('XSS')</script>).",
+        "Enter valid email and password.",
+        "Click the 'Register' button."
+      ],
+      "expected_results": [
+        "The script is not executed.",
+        "The script is either sanitized or rejected.",
+        "Registration may or may not be allowed depending on the sanitization policy, but the system should not be vulnerable to XSS."
+      ],
+      "platforms": [
+        "Web (Chrome, Firefox, Safari)"
+      ]
+    },
+    {
+      "scenario_id": "REG006",
+      "scenario_name": "Registration with Empty Fields",
+      "scenario_description": "Verify that the system handles registration attempts with empty fields.",
+      "test_objective": "Ensure proper handling of empty input fields during registration.",
+      "priority": "High",
+      "test_type": "Negative",
+      "preconditions": "Website is accessible.",
+      "test_flow": [
+        "Navigate to the registration page.",
+        "Leave one or more fields (username, email, password) empty.",
+        "Click the 'Register' button."
+      ],
+      "expected_results": [
+        "An error message is displayed indicating which fields are required.",
+        "Registration is not allowed.",
+        "User data is not stored in the database."
+      ],
+      "platforms": [
+        "Web (Chrome, Firefox, Safari)",
+        "Mobile (Android, iOS)"
+      ]
+    },
+    {
+      "scenario_id": "REG007",
+      "scenario_name": "Registration with Very Long Username",
+      "scenario_description": "Verify that the system handles registration attempts with a username exceeding the maximum allowed length.",
+      "test_objective": "Ensure that the system validates the maximum length of the username field.",
+      "priority": "Medium",
+      "test_type": "Boundary Value Analysis",
+      "preconditions": "Website is accessible. Maximum username length is defined.",
+      "test_flow": [
+        "Navigate to the registration page.",
+        "Enter a username that exceeds the maximum allowed length.",
+        "Enter valid email and password.",
+        "Click the 'Register' button."
+      ],
+      "expected_results": [
+        "An error message is displayed indicating the username is too long.",
+        "Registration is not allowed.",
+        "User data is not stored in the database."
+      ],
+      "platforms": [
+        "Web (Chrome, Firefox, Safari)",
+        "Mobile (Android, iOS)"
+      ]
+    },
+    {
+      "scenario_id": "REG008",
+      "scenario_name": "Terms and Conditions Acceptance",
+      "scenario_description": "Verify that the user must accept the terms and conditions before registering.",
+      "test_objective": "Ensure that the terms and conditions acceptance is mandatory for registration.",
+      "priority": "High",
+      "test_type": "Functional",
+      "preconditions": "Website is accessible. Terms and conditions are available.",
+      "test_flow": [
+        "Navigate to the registration page.",
+        "Enter valid username, email, and password.",
+        "Do not check the 'I agree to the terms and conditions' checkbox.",
+        "Click the 'Register' button."
+      ],
+      "expected_results": [
+        "An error message is displayed indicating that the terms and conditions must be accepted.",
+        "Registration is not allowed.",
+        "User data is not stored in the database."
+      ],
+      "platforms": [
+        "Web (Chrome, Firefox, Safari)",
+        "Mobile (Android, iOS)"
+      ]
+    }
+  ]
+}

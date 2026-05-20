@@ -1,0 +1,166 @@
+{
+  "prioritization_summary": {
+    "total_test_cases": 5,
+    "prioritization_method": "Multi-Criteria Analysis",
+    "criteria_weights": {
+      "business_impact": 0.25,
+      "defect_likelihood": 0.2,
+      "technical_complexity": 0.15,
+      "execution_frequency": 0.15,
+      "automation_feasibility": 0.1,
+      "code_coverage": 0.1,
+      "customer_usage": 0.05
+    }
+  },
+  "prioritized_test_cases": [
+    {
+      "test_case_id": "REG001-TC001",
+      "priority_score": 0.88,
+      "priority_rank": 1,
+      "criteria_scores": {
+        "business_impact": 0.9,
+        "defect_likelihood": 0.9,
+        "technical_complexity": 0.7,
+        "execution_frequency": 1.0,
+        "automation_feasibility": 0.9,
+        "code_coverage": 0.9,
+        "customer_usage": 1.0
+      },
+      "risk_rating": "High",
+      "execution_phase": "Regression",
+      "recommended_automation": "Immediate"
+    },
+    {
+      "test_case_id": "REG001-TC002",
+      "priority_score": 0.82,
+      "priority_rank": 2,
+      "criteria_scores": {
+        "business_impact": 0.8,
+        "defect_likelihood": 0.8,
+        "technical_complexity": 0.6,
+        "execution_frequency": 0.9,
+        "automation_feasibility": 0.8,
+        "code_coverage": 0.9,
+        "customer_usage": 1.0
+      },
+      "risk_rating": "High",
+      "execution_phase": "Regression",
+      "recommended_automation": "Phase1"
+    },
+    {
+      "test_case_id": "REG001-TC003",
+      "priority_score": 0.7,
+      "priority_rank": 3,
+      "criteria_scores": {
+        "business_impact": 0.7,
+        "defect_likelihood": 0.7,
+        "technical_complexity": 0.5,
+        "execution_frequency": 0.8,
+        "automation_feasibility": 0.7,
+        "code_coverage": 0.7,
+        "customer_usage": 0.8
+      },
+      "risk_rating": "Medium",
+      "execution_phase": "Sanity",
+      "recommended_automation": "Phase1"
+    },
+    {
+      "test_case_id": "REG001-TC004",
+      "priority_score": 0.6,
+      "priority_rank": 4,
+      "criteria_scores": {
+        "business_impact": 0.6,
+        "defect_likelihood": 0.6,
+        "technical_complexity": 0.4,
+        "execution_frequency": 0.7,
+        "automation_feasibility": 0.6,
+        "code_coverage": 0.6,
+        "customer_usage": 0.7
+      },
+      "risk_rating": "Medium",
+      "execution_phase": "Regression",
+      "recommended_automation": "Manual"
+    },
+    {
+      "test_case_id": "REG001-TC005",
+      "priority_score": 0.45,
+      "priority_rank": 5,
+      "criteria_scores": {
+        "business_impact": 0.4,
+        "defect_likelihood": 0.5,
+        "technical_complexity": 0.3,
+        "execution_frequency": 0.6,
+        "automation_feasibility": 0.5,
+        "code_coverage": 0.5,
+        "customer_usage": 0.5
+      },
+      "risk_rating": "Low",
+      "execution_phase": "Regression",
+      "recommended_automation": "Manual"
+    }
+  ],
+  "execution_recommendations": {
+    "smoke_suite": [
+      "REG001-TC001"
+    ],
+    "sanity_suite": [
+      "REG001-TC001",
+      "REG001-TC003"
+    ],
+    "regression_suite": [
+      "REG001-TC001",
+      "REG001-TC002",
+      "REG001-TC003",
+      "REG001-TC004",
+      "REG001-TC005"
+    ],
+    "immediate_automation": [
+      "REG001-TC001"
+    ],
+    "phase1_automation": [
+      "REG001-TC002",
+      "REG001-TC003"
+    ],
+    "manual_only": [
+      "REG001-TC004",
+      "REG001-TC005"
+    ]
+  },
+  "test_suites": [
+    {
+      "suite_name": "Smoke Tests",
+      "suite_type": "Smoke",
+      "test_cases": [
+        "REG001-TC001"
+      ],
+      "estimated_execution_time": "5 minutes"
+    },
+    {
+      "suite_name": "Sanity Tests",
+      "suite_type": "Sanity",
+      "test_cases": [
+        "REG001-TC001",
+        "REG001-TC003"
+      ],
+      "estimated_execution_time": "10 minutes"
+    },
+    {
+      "suite_name": "Regression Tests",
+      "suite_type": "Regression",
+      "test_cases": [
+        "REG001-TC001",
+        "REG001-TC002",
+        "REG001-TC003",
+        "REG001-TC004",
+        "REG001-TC005"
+      ],
+      "estimated_execution_time": "30 minutes"
+    }
+  ],
+  "priority_distribution": {
+    "critical": 0,
+    "high": 2,
+    "medium": 2,
+    "low": 1
+  }
+}
